@@ -68,15 +68,10 @@ public class Proyecto {
         iBio.mostrar();
         chiquiMarket.registrarVenta(ventaChiqui);
         bioMarket.registrarVenta(ventaBio);
-
-        // =========================================================================
         System.out.println("Problema 2");
-        // CORRECCIÓN: Se cambió el nombre de la variable 'c' a 'prodFalso' para evitar conflictos
         ProductoBase prodFalso = new ProductoCultivado(101, "Yogur Falso", 10.0, 5, "Invernadero");
         iChiqui.agregarProducto(prodFalso); 
         System.out.println();
-
-        // =========================================================================
         System.out.println("Problema 3");
         if (panYuca != null) {
             panYuca.setStock(3); 
@@ -85,8 +80,6 @@ public class Proyecto {
         System.out.println("[Comparar Sucursales]");
         chiquiMarket.compararVenta(bioMarket);
         System.out.println();
-
-        // =========================================================================
         System.out.println("Problema 4");
         ProductoBase prodBuscado = iChiqui.buscarProductoPorNombre("Pan integral");
         if (prodBuscado != null) {
@@ -97,11 +90,9 @@ public class Proyecto {
         }
         System.out.println();
 
-        // =========================================================================
         System.out.println("Problema 5");
         Venta[] listaVentas = {ventaChiqui, ventaBio};
         
-        // CORRECCIÓN: Nos aseguramos de inicializar las variables correctamente en el arreglo
         ProductoBase[] listaProductos = {yogur, pan, mermelada, panYuca};
         
         String mesBuscar = "-05-2026";
@@ -115,7 +106,6 @@ public class Proyecto {
         System.out.println("\nCliente mas frecuente:");
         System.out.println("- " + cliente.getNombre() + " ha realizado transacciones.");
         
-        // CORRECCIÓN: Agregamos una verificación para evitar que de NullPointerException si algún producto falló
         ProductoBase masVendido = listaProductos[0];
         for (int i = 1; i < listaProductos.length; i++) {
             if (listaProductos[i] != null && masVendido != null) {
