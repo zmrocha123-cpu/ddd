@@ -28,34 +28,85 @@ public class Principal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel2 = new javax.swing.JLabel();
+        jtitulo = new javax.swing.JLabel();
+        VENTA = new javax.swing.JButton();
+        agregarbio = new javax.swing.JButton();
+        agregarchiqui = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel2.setBackground(new java.awt.Color(153, 255, 51));
-        jLabel2.setFont(new java.awt.Font("Snap ITC", 0, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
-        jLabel2.setText("CHIQUIMARKET-BIOMARKET");
+        jtitulo.setBackground(new java.awt.Color(153, 255, 51));
+        jtitulo.setFont(new java.awt.Font("Snap ITC", 0, 24)); // NOI18N
+        jtitulo.setForeground(new java.awt.Color(0, 0, 0));
+        jtitulo.setText("CHIQUIMARKET-BIOMARKET");
+
+        VENTA.setBackground(new java.awt.Color(153, 255, 0));
+        VENTA.setForeground(new java.awt.Color(0, 0, 0));
+        VENTA.setText("HACER VENTA");
+        VENTA.addActionListener(this::VENTAActionPerformed);
+
+        agregarbio.setBackground(new java.awt.Color(153, 255, 153));
+        agregarbio.setForeground(new java.awt.Color(0, 0, 0));
+        agregarbio.setText("AGREGAR PRODUCTO BIO");
+        agregarbio.addActionListener(this::agregarbioActionPerformed);
+
+        agregarchiqui.setBackground(new java.awt.Color(153, 255, 153));
+        agregarchiqui.setForeground(new java.awt.Color(0, 0, 0));
+        agregarchiqui.setText("AGREGAR PRODUCTO CHIQUI");
+
+        jLabel1.setBackground(new java.awt.Color(0, 204, 0));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(227, 227, 227)
+                .addComponent(VENTA)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(61, Short.MAX_VALUE)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 421, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(48, 48, 48))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap(80, Short.MAX_VALUE)
+                        .addComponent(jtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 421, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(36, 36, 36)
+                        .addComponent(agregarbio)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(agregarchiqui)))
+                .addGap(62, 62, 62))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(227, Short.MAX_VALUE))
+                .addComponent(jtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(VENTA, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1))
+                .addGap(68, 68, 68)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(agregarbio, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(agregarchiqui, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(72, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void agregarbioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregarbioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_agregarbioActionPerformed
+
+    private void VENTAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VENTAActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_VENTAActionPerformed
 
     /**
      * @param args the command line arguments
@@ -83,6 +134,10 @@ public class Principal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JButton VENTA;
+    private javax.swing.JButton agregarbio;
+    private javax.swing.JButton agregarchiqui;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jtitulo;
     // End of variables declaration//GEN-END:variables
 }

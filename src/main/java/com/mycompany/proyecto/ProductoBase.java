@@ -1,6 +1,6 @@
 package com.mycompany.proyecto;
 
-import java.io.Serializable;
+mport java.io.Serializable;
 
 public abstract class ProductoBase implements Serializable {
 
