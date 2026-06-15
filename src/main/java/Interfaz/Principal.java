@@ -173,109 +173,6 @@ public class Principal extends javax.swing.JFrame {
 
     private void VENTAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VENTAActionPerformed
 
-    }//GEN-LAST:event_VENTAActionPerformed
-
-    private void agregarchiquiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregarchiquiActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_agregarchiquiActionPerformed
-
-    private void BuscarPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BuscarPActionPerformed
-        String nombreBuscado = buscarProducto.getText().trim();
-        if (nombreBuscado.isEmpty() || nombreBuscado.equalsIgnoreCase("producto a buscar")) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, escribe el nombre de un producto.");
-            return;
-        }
-        ProductoBase encontrado = chiquiMarket.getInventario().buscarProductoPorNombre(nombreBuscado);
-        String sucursalEncontrada = chiquiMarket.getNombre();
-        if (encontrado == null) {
-            encontrado = bioMarket.getInventario().buscarProductoPorNombre(nombreBuscado);
-            sucursalEncontrada = bioMarket.getNombre();
-        }
-        if (encontrado != null) {
-            String mensaje = "¡Producto Encontrado!\n\n" +
-                             "Sucursal: " + sucursalEncontrada + "\n" +
-                             "Código: " + encontrado.getCodigo() + "\n" +
-                             "Nombre: " + encontrado.getNombre() + "\n" +
-                             "Precio Final: $" + encontrado.calcularPrecioFinal() + "\n" +
-                             "Stock Disponible: " + encontrado.getStock() + " unidades\n" +
-                             "Unidades Vendidas: " + encontrado.getUnidadesVendidas();     
-            javax.swing.JOptionPane.showMessageDialog(this, mensaje, "Detalles del Producto", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "No se encontró ningún producto '" + nombreBuscado + "'.", "Error de Búsqueda", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }
-    }//GEN-LAST:event_BuscarPActionPerformed
-
-    private void buscarProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarProductoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_buscarProductoActionPerformed
-
-    private void SucursalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SucursalActionPerformed
-        int ventasChiqui = chiquiMarket.getCantidadVentas();
-        int ventasBio = bioMarket.getCantidadVentas();
-        String mensajeResultante = "";
-
-        if (ventasChiqui > ventasBio) {
-            mensajeResultante = "🏆 La sucursal con más ventas es: " + chiquiMarket.getNombre() + 
-                                "\nTotal de ventas: " + ventasChiqui;
-        } else if (ventasChiqui < ventasBio) {
-            mensajeResultante = "🏆 La sucursal con más ventas es: " + bioMarket.getNombre() + 
-                                "\nTotal de ventas: " + ventasBio;
-        } else {
-            mensajeResultante = "Ambas sucursales tienen la misma cantidad de ventas: " + ventasChiqui;
-        }
-        javax.swing.JOptionPane.showMessageDialog(this, mensajeResultante, "Reporte de Ventas", javax.swing.JOptionPane.INFORMATION_MESSAGE);
-
-    }//GEN-LAST:event_SucursalActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-
-        /* Create and display the form */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Principal().setVisible(true));
-    }
-
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton BuscarP;
-    private javax.swing.JButton Sucursal;
-    private javax.swing.JButton VENTA;
-    private javax.swing.JButton agregarbio;
-    private javax.swing.JButton agregarchiqui;
-    private javax.swing.JTextField buscarProducto;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jtitulo;
-    // End of variables declaration//GEN-END:variables
-}
-private void Principal(java.awt.event.ActionEvent evt) {                                      
         try {
             // 1. Lectura de datos desde ventanas emergentes (Input dialogs)
             String nomCli = javax.swing.JOptionPane.showInputDialog(this, "Nombre del Cliente:");
@@ -398,5 +295,109 @@ private void Principal(java.awt.event.ActionEvent evt) {
         } catch (Exception ex) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error general en la transacción: " + ex.getMessage(), "Error inesperado", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
+    }//GEN-LAST:event_VENTAActionPerformed
+
+    private void agregarchiquiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_agregarchiquiActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_agregarchiquiActionPerformed
+
+    private void BuscarPActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BuscarPActionPerformed
+        String nombreBuscado = buscarProducto.getText().trim();
+        if (nombreBuscado.isEmpty() || nombreBuscado.equalsIgnoreCase("producto a buscar")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, escribe el nombre de un producto.");
+            return;
+        }
+        ProductoBase encontrado = chiquiMarket.getInventario().buscarProductoPorNombre(nombreBuscado);
+        String sucursalEncontrada = chiquiMarket.getNombre();
+        if (encontrado == null) {
+            encontrado = bioMarket.getInventario().buscarProductoPorNombre(nombreBuscado);
+            sucursalEncontrada = bioMarket.getNombre();
+        }
+        if (encontrado != null) {
+            String mensaje = "¡Producto Encontrado!\n\n" +
+                             "Sucursal: " + sucursalEncontrada + "\n" +
+                             "Código: " + encontrado.getCodigo() + "\n" +
+                             "Nombre: " + encontrado.getNombre() + "\n" +
+                             "Precio Final: $" + encontrado.calcularPrecioFinal() + "\n" +
+                             "Stock Disponible: " + encontrado.getStock() + " unidades\n" +
+                             "Unidades Vendidas: " + encontrado.getUnidadesVendidas();     
+            javax.swing.JOptionPane.showMessageDialog(this, mensaje, "Detalles del Producto", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "No se encontró ningún producto '" + nombreBuscado + "'.", "Error de Búsqueda", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_BuscarPActionPerformed
+
+    private void buscarProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buscarProductoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_buscarProductoActionPerformed
+
+    private void SucursalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SucursalActionPerformed
+        int ventasChiqui = chiquiMarket.getCantidadVentas();
+        int ventasBio = bioMarket.getCantidadVentas();
+        String mensajeResultante = "";
+
+        if (ventasChiqui > ventasBio) {
+            mensajeResultante = "🏆 La sucursal con más ventas es: " + chiquiMarket.getNombre() + 
+                                "\nTotal de ventas: " + ventasChiqui;
+        } else if (ventasChiqui < ventasBio) {
+            mensajeResultante = "🏆 La sucursal con más ventas es: " + bioMarket.getNombre() + 
+                                "\nTotal de ventas: " + ventasBio;
+        } else {
+            mensajeResultante = "Ambas sucursales tienen la misma cantidad de ventas: " + ventasChiqui;
+        }
+        javax.swing.JOptionPane.showMessageDialog(this, mensajeResultante, "Reporte de Ventas", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+    }//GEN-LAST:event_SucursalActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+
+        /* Create and display the form */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new Principal().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton BuscarP;
+    private javax.swing.JButton Sucursal;
+    private javax.swing.JButton VENTA;
+    private javax.swing.JButton agregarbio;
+    private javax.swing.JButton agregarchiqui;
+    private javax.swing.JTextField buscarProducto;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jtitulo;
+    // End of variables declaration//GEN-END:variables
+}
+private void Principal(java.awt.event.ActionEvent evt) {                                      
+        
     }
 

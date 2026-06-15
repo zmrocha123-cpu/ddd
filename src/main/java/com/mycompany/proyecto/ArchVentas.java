@@ -80,7 +80,7 @@ public class ArchVentas {
             while (true) {
                 try {
                     Venta v = (Venta) ois.readObject();
-                    v.mostrarDatos();
+                    v.mostrar();
                 } catch (EOFException e) {
                     break; 
                 }
