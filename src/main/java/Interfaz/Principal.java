@@ -244,7 +244,6 @@ public class Principal extends javax.swing.JFrame {
                                 }
                             }
                         } catch (java.io.EOFException e) {
-                            // Captura el fin de archivo esperado de forma controlada
                             break; 
                         }
                     }
@@ -259,7 +258,6 @@ public class Principal extends javax.swing.JFrame {
                         }
                     }
 
-                    // Impresión en interfaz de los resultados estadísticos obtenidos
                     String resultadoEstadisticas = "📊 REPORTES DEL SISTEMA:\n\n" +
                                                    "• Ventas totales registradas en el mes: " + v+
                                                    "• Cliente más frecuente: " + clienteMasFrecuente + " (" + maxCompras + " compras registradas)";
@@ -377,7 +375,6 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JLabel jtitulo;
     // End of variables declaration//GEN-END:variables
 }
-private void Principal(java.awt.event.ActionEvent evt) {                                      
-        
-    }
+
+
 
