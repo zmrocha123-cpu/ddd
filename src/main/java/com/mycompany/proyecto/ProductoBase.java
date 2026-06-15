@@ -1,82 +1,68 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.proyecto;
 
-/**
- *
- * @author ANGEL ROCHA
- */
-public abstract class ProductoBase {
+mport java.io.Serializable;
+
+public abstract class ProductoBase implements Serializable {
+
     private int codigo;
     private String nombre;
-    double precio;
+    private double precio;
     private int stock;
-    private int unidadesVendidas;
 
-    public ProductoBase(int c, String n,double p, int s) {
-        codigo=c;
-        nombre=n;
-        precio=p;
-        stock=s;
-        unidadesVendidas=0;
+    public ProductoBase(int c, String n, double p, int s) {
+        codigo = c;
+        nombre = n;
+        precio = p;
+        stock = s;
     }
 
     public int getCodigo() {
         return codigo;
     }
 
-    public void setCodigo(int codigo) {
-        this.codigo = codigo;
+    public void setCodigo(int c) {
+        codigo = c;
     }
 
     public String getNombre() {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setNombre(String n) {
+        nombre = n;
     }
 
     public double getPrecio() {
         return precio;
     }
 
-    public void setPrecio(double precio) {
-        this.precio = precio;
+    public void setPrecio(double p) {
+        precio = p;
     }
 
     public int getStock() {
         return stock;
     }
 
-    public void setStock(int stock) {
-        this.stock = stock;
+    public void setStock(int s) {
+        stock = s;
     }
 
-    public int getUnidadesVendidas() {
-        return unidadesVendidas;
-    }
-
-    public void setUnidadesVendidas(int unidadesVendidas) {
-        this.unidadesVendidas = unidadesVendidas;
-    }
-
-    public void mostrar(){
-        System.out.println("Codigo: "+codigo);
-        System.out.println("Nombre: "+nombre);
-        System.out.println("Precio: "+calcularPrecioFinal());
-        System.out.println("Stock: "+stock);
-        System.out.println("Total Unidades Vendidas: "+unidadesVendidas);
+    public void mostrar() {
+        System.out.println("Codigo: " + codigo);
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Precio: " + calcularPrecioFinal());
+        System.out.println("Stock: " + stock);
     }
 
     public void reducirStock(int cantidad) {
         if (cantidad <= stock) {
             stock = stock - cantidad;
-            unidadesVendidas=unidadesVendidas+cantidad;
+        } else {
+            System.out.println("Stock insuficiente.");
         }
     }
-    public abstract double calcularPrecioFinal();
 
+    public abstract double calcularPrecioFinal();
 }
+
