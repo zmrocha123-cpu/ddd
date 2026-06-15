@@ -1,28 +1,32 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.proyecto;
 
+import java.io.Serializable;
+
 /**
- *
  * @author ANGEL ROCHA
  */
-public class ProductoProcesado extends ProductoBase {
+public class ProductoProcesado extends ProductoBase implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
     private String descripcion;
 
     public ProductoProcesado(int codigo, String nombre, double precio, int stock, String d) {
         super(codigo, nombre, precio, stock);
-        descripcion=d;
+        this.descripcion = d;
     }
 
+    public String getDescripcion() { return descripcion; }
+    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
+
+    @Override
     public double calcularPrecioFinal() {
-        return precio;
+        // Accedemos al precio privado usando su método Get
+        return getPrecio();
     }
 
+    @Override
     public void mostrar() {
         super.mostrar();
-        System.out.println("Descripcion: "+descripcion);
+        System.out.println("Descripcion: " + descripcion);
     }
 }
-

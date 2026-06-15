@@ -4,28 +4,30 @@
  */
 package com.mycompany.proyecto;
 
+import java.io.Serializable; // 1. IMPORTAMOS SERIALIZABLE
+
 /**
  *
  * @author ANGEL ROCHA
  */
-public class Venta {
+public class Venta implements Serializable { // 2. IMPLEMENTAMOS LA INTERFAZ
+    private static final long serialVersionUID = 1L; // Identificador de versión
+
     private int numero;
     private String fecha;
     private Cliente cliente;
     private DetalleVenta[] detalles;
     private int cantidad;
 
-    public Venta(int n,String f, Cliente c) {
-        numero=n;
-        fecha=f;
-        cliente=c;
-        detalles=new DetalleVenta[10];
-        cantidad= 0;
-        if (cliente!=null) {
-            cliente.incrementarV();
-        }
+    public Venta(int n, String f, Cliente c) {
+        numero = n;
+        fecha = f;
+        cliente = c;
+        detalles = new DetalleVenta[10];
+        cantidad = 0;
     }
 
+    // Métodos Getters y Setters requeridos para la persistencia y reconstrucción de flujos
     public int getNumero() {
         return numero;
     }
@@ -65,7 +67,6 @@ public class Venta {
     public void setCantidad(int cantidad) {
         this.cantidad = cantidad;
     }
-    
 
     public void agregarDetalle(DetalleVenta detalle) {
         if (cantidad < detalles.length) {
@@ -82,15 +83,13 @@ public class Venta {
         return total;
     }
 
-    public void mostrar() {
-        System.out.println("Numero de venta: "+numero);
-        System.out.println("Fecha: "+fecha);
+    public void mostrarDatos() {
+        System.out.println("Numero de venta: " + numero);
+        System.out.println("Fecha: " + fecha);
         cliente.mostrar();
-        for (int i=0;i<cantidad;i++) {
+        for (int i = 0; i < cantidad; i++) {
             detalles[i].mostrar();
         }
-        System.out.println("Total: "+calcularTotal());
+        System.out.println("Total: " + calcularTotal());
     }
 }
-
-

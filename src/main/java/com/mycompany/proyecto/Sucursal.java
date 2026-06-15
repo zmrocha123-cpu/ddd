@@ -1,28 +1,24 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.proyecto;
 
+import java.io.Serializable;
+
 /**
- *
  * @author ANGEL ROCHA
  */
-public class Sucursal {
+public class Sucursal implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String nombre;
     private String direccion;
     private Inventario inventario;
-    private Venta[] ventas;
-    private int cantidadVentas;
 
     public Sucursal(String n, String d) {
-        nombre=n;
-        direccion=d;
-        inventario=new Inventario();
-        ventas = new Venta[50];
-        cantidadVentas = 0;
+        nombre = n;
+        direccion = d;
+        inventario = new Inventario();
     }
 
+    // Getters y Setters requeridos para la manipulación en archivos
     public String getNombre() {
         return nombre;
     }
@@ -47,39 +43,8 @@ public class Sucursal {
         this.inventario = inventario;
     }
 
-    public Venta[] getVentas() {
-        return ventas;
-    }
-
-    public void setVentas(Venta[] ventas) {
-        this.ventas = ventas;
-    }
-
-    public int getCantidadVentas() {
-        return cantidadVentas;
-    }
-
-    public void setCantidadVentas(int cantidadVentas) {
-        this.cantidadVentas = cantidadVentas;
-    }
-    public void registrarVenta(Venta v) {
-        if (cantidadVentas < ventas.length) {
-        ventas[cantidadVentas] = v;
-        cantidadVentas++;}
-    }
-    public void compararVenta(Sucursal b) {
-        if (cantidadVentas>b.getCantidadVentas()) {
-            System.out.println(nombre +"tiene mas ventas");
-        } else if (cantidadVentas<b.getCantidadVentas()) {
-            System.out.println(b.getNombre()+"tiene mas ventas");
-        } else {
-            System.out.println("Ambas tienen misma cantidad de ventas");
-        }
-    }
-
     public void mostrar() {
-        System.out.println("Sucursal: "+nombre);
-        System.out.println("Direccion: "+direccion);
+        System.out.println("Sucursal: " + nombre);
+        System.out.println("Direccion: " + direccion);
     }
 }
-

@@ -4,58 +4,60 @@
  */
 package com.mycompany.proyecto;
 
+import java.io.Serializable; // 1. IMPORTAMOS LA INTERFAZ SERIALIZABLE
+
 /**
  *
  * @author ANGEL ROCHA
  */
-public class Inventario {
+public class Inventario implements Serializable { // 2. IMPLEMENTAMOS SERIALIZABLE
+    // Atributo recomendado para el control de versiones de objetos serializables
+    private static final long serialVersionUID = 1L;
+
     private ProductoBase[] productos;
     private int cantidadProductos;
 
     public Inventario() {
-        productos=new ProductoBase[20];
-        cantidadProductos=0;
+        productos = new ProductoBase[20];
+        cantidadProductos = 0;
+    }
+
+    // Getters y Setters (Es una buena práctica añadirlos para el manejo dinámico de archivos)
+    public ProductoBase[] getProductos() {
+        return productos;
+    }
+
+    public void setProductos(ProductoBase[] productos) {
+        this.productos = productos;
+    }
+
+    public int getCantidadProductos() {
+        return cantidadProductos;
+    }
+
+    public void setCantidadProductos(int cantidadProductos) {
+        this.cantidadProductos = cantidadProductos;
     }
 
     public void agregarProducto(ProductoBase producto) {
-        if (buscarProducto(producto.getCodigo()) != null) {
-            System.out.println("Ya existe un producto con ese codigo ");
-            return; 
-        }
-        if (cantidadProductos<productos.length) {
-            productos[cantidadProductos]=producto;
+        if (cantidadProductos < productos.length) {
+            productos[cantidadProductos] = producto;
             cantidadProductos++;
         }
     }
+
     public ProductoBase buscarProducto(int codigo) {
-        for (int i=0;i<cantidadProductos;i++) {
-            if (productos[i].getCodigo()==codigo) {
-                return productos[i];
-            }
-        }
-        return null;
-    }
-    public ProductoBase buscarProductoPorNombre(String nombre) {
         for (int i = 0; i < cantidadProductos; i++) {
-            if (productos[i].getNombre().equalsIgnoreCase(nombre)) {
+            if (productos[i].getCodigo() == codigo) {
                 return productos[i];
             }
         }
         return null;
-    }
-    public void verificarStock() {
-        for (int i=0;i<cantidadProductos;i++) {
-            if (productos[i].getStock()<5) {
-                System.out.println("ALERTA: El producto '" + productos[i].getNombre() + "tiene:" + productos[i].getStock());
-            }
-        }
     }
 
     public void mostrar() {
-        for (int i=0;i<cantidadProductos;i++) {
+        for (int i = 0; i < cantidadProductos; i++) {
             productos[i].mostrar();
         }
     }
 }
-
-
