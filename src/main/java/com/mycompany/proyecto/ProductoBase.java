@@ -9,10 +9,10 @@ package com.mycompany.proyecto;
  * @author ANGEL ROCHA
  */
 public abstract class ProductoBase {
-    protected int codigo;
-    protected String nombre;
-    protected double precio;
-    protected int stock;
+    private int codigo;
+    private String nombre;
+    double precio;
+    private int stock;
     private int unidadesVendidas;
 
     public ProductoBase(int c, String n,double p, int s) {
