@@ -119,9 +119,9 @@ public class Proyecto {
         archSucursal.adicionar();   
         archSucursal.listar();      
         System.out.println("PERSISTENCIA: VENTAS");
-        ArchVentas archVentas = new ArchVentas("Ventas.dat");
-        archVentas.crear();         
-        archVentas.adicionar();    
-        archVentas.listar();    
+        ArchVenta archVenta = new ArchVenta("Ventas.dat");
+        archVenta.crear();         
+        archVenta.adicionar(ventaChiqui);    
+        archVenta.listar();    
     }
 }

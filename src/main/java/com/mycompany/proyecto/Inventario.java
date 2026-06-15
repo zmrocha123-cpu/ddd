@@ -33,6 +33,22 @@ public class Inventario implements Serializable {
         }
         return null;
     }
+    public ProductoBase buscarProductoPorNombre(String c) {
+        for (int i = 0; i < cantidadProductos; i++) {
+            if (productos[i].getNombre() == c) {
+                return productos[i];
+            }
+        }
+        return null;
+    }
+    public void verificarStock() {
+        for (int i=0;i<cantidadProductos;i++){
+            if (productos[i].getStock()<5){
+                System.out.println("ALERTA: El producto '" + productos[i].getNombre() + "tiene:" + productos[i].getStock());
+            }
+        }
+    
+    }
 
     public void mostrar() {
         for (int i = 0; i < cantidadProductos; i++) {

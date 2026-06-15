@@ -4,7 +4,9 @@
  */
 package Interfaz;
 
+import com.mycompany.proyecto.ArchVenta;
 import com.mycompany.proyecto.Cliente;
+import com.mycompany.proyecto.DetalleVenta;
 import com.mycompany.proyecto.Inventario;
 import com.mycompany.proyecto.ProductoBase;
 import com.mycompany.proyecto.ProductoCultivado;
@@ -47,7 +49,6 @@ public class Principal extends javax.swing.JFrame {
         iBio.agregarProducto(new ProductoProcesado(202, "Embutido vegetal", 18.0, 25, "Sin gluten"));
         iBio.agregarProducto(new ProductoHorneado(203, "Pan de yuca", 7.0, 35, "03/06/26"));
         
-        // Simulemos un par de ventas rápidas para que el botón de sucursales tenga qué comparar
         Cliente clienteFicticio = new Cliente("Ana Perez", "77889900");
         Venta v1 = new Venta(1, "14-06-2026", clienteFicticio);
         chiquiMarket.registrarVenta(v1); // Chiqui Market inicia con 1 venta
@@ -174,7 +175,6 @@ public class Principal extends javax.swing.JFrame {
     private void VENTAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VENTAActionPerformed
 
         try {
-            // 1. Lectura de datos desde ventanas emergentes (Input dialogs)
             String nomCli = javax.swing.JOptionPane.showInputDialog(this, "Nombre del Cliente:");
             if (nomCli == null || nomCli.trim().isEmpty()) return;
             
@@ -188,7 +188,6 @@ public class Principal extends javax.swing.JFrame {
             if (cantStr == null || cantStr.trim().isEmpty()) return;
             int cantLlevar = Integer.parseInt(cantStr);
 
-            // 2. Buscar el producto en los inventarios en memoria (como hace tu compañera)
             ProductoBase encontrado = chiquiMarket.getInventario().buscarProductoPorNombre(nomProdBuscado);
             if (encontrado == null) {
                 encontrado = bioMarket.getInventario().buscarProductoPorNombre(nomProdBuscado);
@@ -196,35 +195,22 @@ public class Principal extends javax.swing.JFrame {
 
             if (encontrado != null) {
                 if (encontrado.getStock() >= cantLlevar) {
-                    
-                    // =========================================================================
-                    // PROBLEMA 1: EL STOCK SE REDUCE AL VENDER
-                    // =========================================================================
                     encontrado.setStock(encontrado.getStock() - cantLlevar);
                     encontrado.setUnidadesVendidas(encontrado.getUnidadesVendidas() + cantLlevar);
-
-                    // Crear los objetos de la venta utilizando tus clases exactas
                     Cliente nuevoCliente = new Cliente(nomCli, telCli);
                     Venta nuevaVenta = new Venta(1, "15/06/2026", nuevoCliente); // Fecha simulada (Junio)
                     
                     DetalleVenta nuevoDetalle = new DetalleVenta(encontrado, cantLlevar);
                     nuevaVenta.agregarDetalle(nuevoDetalle);
 
-                    // PERSISTENCIA: Registrar la transacción utilizando tu clase ArchVenta
                     ArchVenta archVentas = new ArchVenta("Ventas.dat");
-                    archVentas.crear();       // Crea el archivo si no existiese previamente
-                    archVentas.adicionar(nuevaVenta); // Añade la estructura completa al flujo
+                    archVentas.crear();      
+                    archVentas.adicionar(nuevaVenta);
 
                     javax.swing.JOptionPane.showMessageDialog(this, 
-                        "¡Venta realizada con éxito!\n" +
-                        "Producto: " + encontrado.getNombre() + "\n" +
-                        "Cantidad: " + cantLlevar + " unidades\n" +
-                        "Stock Actualizado: " + encontrado.getStock() + " restantes.",
+                        "¡Venta realizada con éxito!" +"Producto: " + encontrado.getNombre() +"Cantidad: " + cantLlevar + " unidades\n" +"Stock Actualizado: " + encontrado.getStock() + " restantes.",
 
-                    // =========================================================================
-                    // PROBLEMA 2: VENTAS DEL MES Y CLIENTE MÁS FRECUENTE (REPORTES)
-                    // =========================================================================
-                    int ventasDelMes = 0;
+                    int v=0:
                     String[] arregloClientes = new String[1000];
                     int[] arregloFrecuencias = new int[1000];
                     int totalClientesDistintos = 0;
@@ -236,12 +222,10 @@ public class Principal extends javax.swing.JFrame {
                         try {
                             Venta v = (Venta) in.readObject();
                             
-                            // A) Contar transacciones del mes actual (Junio = "/06/")
                             if (v.getFecha().contains("/06/") || v.getFecha().contains("-06-")) {
-                                ventasDelMes++;
+                                v++;
                             }
 
-                            // B) Clasificar y acumular compras por cliente (Semántica de vectores nativos)
                             if (v.getCliente() != null && v.getCliente().getNombre() != null) {
                                 String nombreCliente = v.getCliente().getNombre().trim().toUpperCase();
                                 boolean yaExiste = false;
@@ -265,8 +249,6 @@ public class Principal extends javax.swing.JFrame {
                         }
                     }
                     in.close();
-
-                    // Determinar matemáticamente cuál posición obtuvo la mayor frecuencia
                     String clienteMasFrecuente = "Ninguno";
                     int maxCompras = 0;
                     
@@ -279,7 +261,7 @@ public class Principal extends javax.swing.JFrame {
 
                     // Impresión en interfaz de los resultados estadísticos obtenidos
                     String resultadoEstadisticas = "📊 REPORTES DEL SISTEMA:\n\n" +
-                                                   "• Ventas totales registradas en el mes: " + ventasDelMes + "\n" +
+                                                   "• Ventas totales registradas en el mes: " + v+
                                                    "• Cliente más frecuente: " + clienteMasFrecuente + " (" + maxCompras + " compras registradas)";
 
                 } else {
@@ -382,7 +364,6 @@ public class Principal extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new Principal().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

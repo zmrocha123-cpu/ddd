@@ -65,5 +65,13 @@ public abstract class ProductoBase implements Serializable {
 
     public abstract double calcularPrecioFinal();
 
+    public int getUnidadesVendidas() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    public void setUnidadesVendidas(int i) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
 }
 
