@@ -194,14 +194,13 @@ public class Principal extends javax.swing.JFrame {
                 encontrado = bioMarket.getInventario().buscarProductoPorNombre(nomProdBuscado);
             }
 
-            // Validar que el producto exista y que tenga suficiente existencias en almacén
             if (encontrado != null) {
                 if (encontrado.getStock() >= cantLlevar) {
                     
                     // =========================================================================
                     // PROBLEMA 1: EL STOCK SE REDUCE AL VENDER
                     // =========================================================================
-                    encontrado.setStock(encontrado.getStock() - cantLlevar); // Baja el stock en memoria
+                    encontrado.setStock(encontrado.getStock() - cantLlevar);
                     encontrado.setUnidadesVendidas(encontrado.getUnidadesVendidas() + cantLlevar);
 
                     // Crear los objetos de la venta utilizando tus clases exactas

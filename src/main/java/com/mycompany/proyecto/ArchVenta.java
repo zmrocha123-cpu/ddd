@@ -60,7 +60,7 @@ public class ArchVenta {
 
             while (true) {
                 Venta v = (Venta) in.readObject();
-                v.mostrarDatos();
+                v.mostrar();
             }
 
         } catch (Exception e) {
