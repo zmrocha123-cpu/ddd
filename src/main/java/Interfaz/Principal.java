@@ -80,21 +80,17 @@ public class Principal extends javax.swing.JFrame {
 
         jtitulo.setBackground(new java.awt.Color(153, 255, 51));
         jtitulo.setFont(new java.awt.Font("Snap ITC", 0, 24)); // NOI18N
-        jtitulo.setForeground(new java.awt.Color(0, 0, 0));
         jtitulo.setText("CHIQUIMARKET-BIOMARKET");
 
         VENTA.setBackground(new java.awt.Color(153, 255, 0));
-        VENTA.setForeground(new java.awt.Color(0, 0, 0));
         VENTA.setText("HACER VENTA");
         VENTA.addActionListener(this::VENTAActionPerformed);
 
         agregarbio.setBackground(new java.awt.Color(153, 255, 153));
-        agregarbio.setForeground(new java.awt.Color(0, 0, 0));
         agregarbio.setText("AGREGAR PRODUCTO BIO");
         agregarbio.addActionListener(this::agregarbioActionPerformed);
 
         agregarchiqui.setBackground(new java.awt.Color(153, 255, 153));
-        agregarchiqui.setForeground(new java.awt.Color(0, 0, 0));
         agregarchiqui.setText("AGREGAR PRODUCTO CHIQUI");
         agregarchiqui.addActionListener(this::agregarchiquiActionPerformed);
 
@@ -134,11 +130,12 @@ public class Principal extends javax.swing.JFrame {
                         .addComponent(jtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 421, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(138, 138, 138))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(VENTA)
-                        .addGap(306, 306, 306))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(Sucursal)
                         .addGap(256, 256, 256))))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(304, 304, 304)
+                .addComponent(VENTA)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -152,9 +149,9 @@ public class Principal extends javax.swing.JFrame {
                         .addComponent(buscarProducto)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jtitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 67, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(3, 3, 3)
                 .addComponent(VENTA, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(9, 9, 9)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(agregarchiqui, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(agregarbio, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -278,4 +275,128 @@ public class Principal extends javax.swing.JFrame {
     private javax.swing.JLabel jtitulo;
     // End of variables declaration//GEN-END:variables
 }
+private void Principal(java.awt.event.ActionEvent evt) {                                      
+        try {
+            // 1. Lectura de datos desde ventanas emergentes (Input dialogs)
+            String nomCli = javax.swing.JOptionPane.showInputDialog(this, "Nombre del Cliente:");
+            if (nomCli == null || nomCli.trim().isEmpty()) return;
+            
+            String telCli = javax.swing.JOptionPane.showInputDialog(this, "Teléfono del Cliente:");
+            if (telCli == null || telCli.trim().isEmpty()) return;
+            
+            String nomProdBuscado = javax.swing.JOptionPane.showInputDialog(this, "Nombre del Producto a vender:");
+            if (nomProdBuscado == null || nomProdBuscado.trim().isEmpty()) return;
+            
+            String cantStr = javax.swing.JOptionPane.showInputDialog(this, "Cantidad a llevar:");
+            if (cantStr == null || cantStr.trim().isEmpty()) return;
+            int cantLlevar = Integer.parseInt(cantStr);
+
+            // 2. Buscar el producto en los inventarios en memoria (como hace tu compañera)
+            ProductoBase encontrado = chiquiMarket.getInventario().buscarProductoPorNombre(nomProdBuscado);
+            if (encontrado == null) {
+                encontrado = bioMarket.getInventario().buscarProductoPorNombre(nomProdBuscado);
+            }
+
+            // Validar que el producto exista y que tenga suficiente existencias en almacén
+            if (encontrado != null) {
+                if (encontrado.getStock() >= cantLlevar) {
+                    
+                    // =========================================================================
+                    // PROBLEMA 1: EL STOCK SE REDUCE AL VENDER
+                    // =========================================================================
+                    encontrado.setStock(encontrado.getStock() - cantLlevar); // Baja el stock en memoria
+                    encontrado.setUnidadesVendidas(encontrado.getUnidadesVendidas() + cantLlevar);
+
+                    // Crear los objetos de la venta utilizando tus clases exactas
+                    Cliente nuevoCliente = new Cliente(nomCli, telCli);
+                    Venta nuevaVenta = new Venta(1, "15/06/2026", nuevoCliente); // Fecha simulada (Junio)
+                    
+                    DetalleVenta nuevoDetalle = new DetalleVenta(encontrado, cantLlevar);
+                    nuevaVenta.agregarDetalle(nuevoDetalle);
+
+                    // PERSISTENCIA: Registrar la transacción utilizando tu clase ArchVenta
+                    ArchVenta archVentas = new ArchVenta("Ventas.dat");
+                    archVentas.crear();       // Crea el archivo si no existiese previamente
+                    archVentas.adicionar(nuevaVenta); // Añade la estructura completa al flujo
+
+                    javax.swing.JOptionPane.showMessageDialog(this, 
+                        "¡Venta realizada con éxito!\n" +
+                        "Producto: " + encontrado.getNombre() + "\n" +
+                        "Cantidad: " + cantLlevar + " unidades\n" +
+                        "Stock Actualizado: " + encontrado.getStock() + " restantes.",
+
+                    // =========================================================================
+                    // PROBLEMA 2: VENTAS DEL MES Y CLIENTE MÁS FRECUENTE (REPORTES)
+                    // =========================================================================
+                    int ventasDelMes = 0;
+                    String[] arregloClientes = new String[1000];
+                    int[] arregloFrecuencias = new int[1000];
+                    int totalClientesDistintos = 0;
+
+                    // Leemos el archivo físico de ventas de forma secuencial
+                    java.io.ObjectInputStream in = new java.io.ObjectInputStream(new java.io.FileInputStream("Ventas.dat"));
+                    
+                    while (true) {
+                        try {
+                            Venta v = (Venta) in.readObject();
+                            
+                            // A) Contar transacciones del mes actual (Junio = "/06/")
+                            if (v.getFecha().contains("/06/") || v.getFecha().contains("-06-")) {
+                                ventasDelMes++;
+                            }
+
+                            // B) Clasificar y acumular compras por cliente (Semántica de vectores nativos)
+                            if (v.getCliente() != null && v.getCliente().getNombre() != null) {
+                                String nombreCliente = v.getCliente().getNombre().trim().toUpperCase();
+                                boolean yaExiste = false;
+                                
+                                for (int i = 0; i < totalClientesDistintos; i++) {
+                                    if (arregloClientes[i].equals(nombreCliente)) {
+                                        arregloFrecuencias[i]++; // Incrementar visitas compras
+                                        yaExiste = true;
+                                        break;
+                                    }
+                                }
+                                if (!yaExiste) {
+                                    arregloClientes[totalClientesDistintos] = nombreCliente;
+                                    arregloFrecuencias[totalClientesDistintos] = 1;
+                                    totalClientesDistintos++;
+                                }
+                            }
+                        } catch (java.io.EOFException e) {
+                            // Captura el fin de archivo esperado de forma controlada
+                            break; 
+                        }
+                    }
+                    in.close();
+
+                    // Determinar matemáticamente cuál posición obtuvo la mayor frecuencia
+                    String clienteMasFrecuente = "Ninguno";
+                    int maxCompras = 0;
+                    
+                    for (int i = 0; i < totalClientesDistintos; i++) {
+                        if (arregloFrecuencias[i] > maxCompras) {
+                            maxCompras = arregloFrecuencias[i];
+                            clienteMasFrecuente = arregloClientes[i];
+                        }
+                    }
+
+                    // Impresión en interfaz de los resultados estadísticos obtenidos
+                    String resultadoEstadisticas = "📊 REPORTES DEL SISTEMA:\n\n" +
+                                                   "• Ventas totales registradas en el mes: " + ventasDelMes + "\n" +
+                                                   "• Cliente más frecuente: " + clienteMasFrecuente + " (" + maxCompras + " compras registradas)";
+
+                } else {
+                    javax.swing.JOptionPane.showMessageDialog(this, "No existe stock suficiente. Unidades disponibles: " + encontrado.getStock(), "Error en Stock", javax.swing.JOptionPane.WARNING_MESSAGE);
+                }
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "El producto '" + nomProdBuscado + "' no existe en los catálogos.", "Error de Búsqueda", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+
+        } catch (NumberFormatException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: Debe ingresar un valor numérico válido en los campos requeridos.", "Error de formato", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error general en la transacción: " + ex.getMessage(), "Error inesperado", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
 
