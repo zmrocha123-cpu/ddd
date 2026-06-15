@@ -10,10 +10,10 @@ public abstract class ProductoBase implements Serializable {
     private int stock;
 
     public ProductoBase(int c, String n, double p, int s) {
-        codigo = c;
-        nombre = n;
-        precio = p;
-        stock = s;
+        codigo=c;
+        nombre=n;
+        precio=p;
+        stock=s;
     }
 
     public int getCodigo() {
@@ -64,5 +64,6 @@ public abstract class ProductoBase implements Serializable {
     }
 
     public abstract double calcularPrecioFinal();
+
 }
 

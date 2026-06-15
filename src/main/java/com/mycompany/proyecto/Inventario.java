@@ -13,14 +13,11 @@ public class Inventario implements Serializable {
     }
 
     public void agregarProducto(ProductoBase producto) {
-
-    // Verificar si ya existe un producto con el mismo código
     if (buscarProducto(producto.getCodigo()) != null) {
         System.out.println("Error: ya existe un producto con ese código.");
         return;
     }
 
-    // Agregar el producto si hay espacio
     if (cantidadProductos < productos.length) {
         productos[cantidadProductos] = producto;
         cantidadProductos++;
@@ -28,7 +25,6 @@ public class Inventario implements Serializable {
         System.out.println("Inventario lleno.");
     }
 }
-
     public ProductoBase buscarProducto(int codigo) {
         for (int i = 0; i < cantidadProductos; i++) {
             if (productos[i].getCodigo() == codigo) {

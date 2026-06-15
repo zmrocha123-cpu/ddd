@@ -9,8 +9,6 @@ public class ArchInventario {
     public ArchInventario(String nom) {
         nomArch = nom;
     }
-
-    // Crear el archivo
     public void crear() {
         try {
             File archivo = new File(nomArch);
@@ -29,7 +27,6 @@ public class ArchInventario {
         }
     }
 
-    // Guardar un inventario
     public void adicionar(Inventario inv) {
         try {
             ObjectOutputStream out;
@@ -54,7 +51,6 @@ public class ArchInventario {
         }
     }
 
-    // Mostrar todos los inventarios guardados
     public void listar() {
         ObjectInputStream in = null;
 

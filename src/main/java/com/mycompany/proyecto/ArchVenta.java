@@ -10,7 +10,6 @@ public class ArchVenta {
         nomArch = n;
     }
 
-    // Crear el archivo
     public void crear() {
         try {
             File archivo = new File(nomArch);
@@ -29,7 +28,6 @@ public class ArchVenta {
         }
     }
 
-    // Adicionar una venta
     public void adicionar(Venta v) {
 
         try {
@@ -54,8 +52,6 @@ public class ArchVenta {
             System.out.println("Error al guardar la venta.");
         }
     }
-
-    // Listar todas las ventas
     public void listar() {
 
         try {
@@ -65,7 +61,6 @@ public class ArchVenta {
             while (true) {
                 Venta v = (Venta) in.readObject();
                 v.mostrarDatos();
-                System.out.println("--------------------------");
             }
 
         } catch (Exception e) {

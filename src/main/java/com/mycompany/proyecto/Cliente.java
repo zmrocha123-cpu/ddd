@@ -19,7 +19,6 @@ public class Cliente implements Serializable {
         telefono = t;
     }
 
-    // Getters y Setters requeridos para la reconstrucción del flujo de objetos
     public String getNombre() {
         return nombre;
     }
@@ -37,7 +36,7 @@ public class Cliente implements Serializable {
     }
 
     public void mostrar() {
-        System.out.println("Cliente: " + nombre);
-        System.out.println("Telefono: " + telefono);
+        System.out.println("Cliente: "+nombre);
+        System.out.println("Telefono: "+telefono);
     }
 }

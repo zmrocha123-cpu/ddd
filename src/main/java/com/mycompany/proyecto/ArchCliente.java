@@ -9,7 +9,6 @@ public class ArchCliente {
     public ArchCliente(String n) {
     nomArch = n;
 }
-
     public void crear() {
         try {
             File f = new File(nomArch);

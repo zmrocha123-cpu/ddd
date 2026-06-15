@@ -10,98 +10,83 @@ public class ArchVentas {
         this.nomArch = nomArch;
     }
 
-    // Método CREAR: Inicializa el archivo binario limpio
     public void crear() {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(nomArch))) {
-            System.out.println("Archivo \"" + nomArch + "\" creado con éxito.");
+            System.out.println("Archivo creado con éxito.");
         } catch (IOException e) {
             System.out.println("Error al crear el archivo: " + e.getMessage());
         }
     }
 
-    // Método ADICIONAR: Permite registrar una venta desde la consola
     public void adicionar() {
-        File file = new File(nomArch);
-        boolean existe = file.exists() && file.length() > 0;
+        Scanner sc = new Scanner(System.in);
+        String resp;        
+        ObjectOutputStream oos = null;        
+        File archivo = new File(nomArch);
 
-        try (FileOutputStream fos = new FileOutputStream(file, true);
-             ObjectOutputStream oos = existe ? new MiObjectOutputStreamVentas(fos) : new ObjectOutputStream(fos)) {
-            
-            Scanner in = new Scanner(System.in);
-            String resp;
+        try {            
+            if (archivo.exists()) {                  
+                oos = new AddObjectOutputStream(new FileOutputStream(nomArch, true));
+            } else {
+                oos = new ObjectOutputStream(new FileOutputStream(nomArch));
+            }
             
             do {
-                System.out.println("\n--- Ingresar Datos de la Venta ---");
+                System.out.println("Datos de la Venta");
                 System.out.print("Número de Venta: ");
-                int num = in.nextInt();
-                in.nextLine(); // Limpiar buffer
+                int num = sc.nextInt();
+                sc.nextLine();
                 
-                System.out.print("Fecha (DD-MM-AAAA): ");
-                String fec = in.nextLine();
+                System.out.print("Fecha");
+                String fec = sc.nextLine();
                 
-                System.out.println("-> Datos del Cliente:");
-                System.out.print("   Nombre Cliente: ");
-                String nomCli = in.nextLine();
-                System.out.print("   Teléfono Cliente: ");
-                String telCli = in.nextLine();
+                System.out.println("Cliente:");
+                System.out.print("Nombre Cliente: ");
+                String nomCli = sc.nextLine();
+                System.out.print("Teléfono Cliente: ");
+                String telCli = sc.nextLine();
                 
-                // Creamos el objeto Cliente intermedio
                 Cliente c = new Cliente(nomCli, telCli);
-                
-                // Instanciamos el objeto principal Venta (nace con su arreglo de detalles vacío)
                 Venta v = new Venta(num, fec, c);
                 
-                // Guardamos el objeto completo de la venta en el archivo binario
-                oos.writeObject(v);
+                oos.writeObject(v); 
 
                 System.out.print("¿Desea continuar adicionando ventas? (s/n): ");
-                resp = in.next();
-                in.nextLine(); // Limpiar buffer
+                resp = sc.next();
+                sc.nextLine(); 
             } while (resp.equalsIgnoreCase("s"));
 
         } catch (IOException e) {
             System.out.println("Error al adicionar datos en el archivo: " + e.getMessage());
+        } finally {
+            try {
+                if (oos != null) {
+                    oos.close();
+                }
+            } catch (IOException e) {
+                System.out.println("Error al cerrar el archivo: " + e.getMessage());
+            }
         }
     }
 
-    // Método LISTAR: Recupera secuencialmente todas las ventas guardadas
     public void listar() {
         File file = new File(nomArch);
         if (!file.exists()) {
-            System.out.println("El archivo \"" + nomArch + "\" no existe. Por favor, créelo primero.");
+            System.out.println("El archivo no existe.");
             return;
         }
 
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(nomArch))) {
-            System.out.println("\n=======================================================");
-            System.out.println("======= REPORTE: GESTIÓN DE VENTAS EN ARCHIVO ========");
-            System.out.println("=======================================================");
-            
             while (true) {
                 try {
                     Venta v = (Venta) ois.readObject();
                     v.mostrarDatos();
-                    System.out.println("-------------------------------------------------------");
                 } catch (EOFException e) {
-                    break; // Fin del archivo alcanzado de forma normal
+                    break; 
                 }
             }
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Error al recuperar los datos del archivo: " + e.getMessage());
         }
-    }
-}
-
-/**
- * Clase de soporte técnico para evitar la corrupción de las cabeceras ObjectStream
- */
-class MiObjectOutputStreamVentas extends ObjectOutputStream {
-    public MiObjectOutputStreamVentas(OutputStream out) throws IOException {
-        super(out);
-    }
-
-    @Override
-    protected void writeStreamHeader() throws IOException {
-        reset();
     }
 }

@@ -18,14 +18,11 @@ public class ProductoProcesado extends ProductoBase implements Serializable {
     public String getDescripcion() { return descripcion; }
     public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
 
-    @Override
     public double calcularPrecioFinal() {
-        // Accedemos al precio privado usando su método Get
         return getPrecio();
     }
-    @Override
     public void mostrar() {
         super.mostrar();
-        System.out.println("Descripcion: " + descripcion);
+        System.out.println("Descripcion: "+descripcion);
     }
 }

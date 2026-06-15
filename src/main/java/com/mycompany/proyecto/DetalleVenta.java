@@ -17,8 +17,8 @@ public class DetalleVenta implements Serializable {
     private int cantidad;
 
     public DetalleVenta(ProductoBase p, int c) {
-        producto = p;
-        cantidad = c;
+        producto=p;
+        cantidad=c;
     }
 
     public ProductoBase getProducto() {
@@ -42,9 +42,9 @@ public class DetalleVenta implements Serializable {
     }
 
     public void mostrar() {
-        System.out.println("Producto: " + producto.getNombre());
-        System.out.println("Cantidad: " + cantidad);
-        System.out.println("Subtotal: " + calcularSubtotal());
+        System.out.println("Producto: "+producto.getNombre());
+        System.out.println("Cantidad: "+cantidad);
+        System.out.println("Subtotal: "+calcularSubtotal());
     }
 }
 

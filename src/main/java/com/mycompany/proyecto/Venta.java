@@ -4,15 +4,13 @@
  */
 package com.mycompany.proyecto;
 
-import java.io.Serializable; // 1. IMPORTAMOS SERIALIZABLE
+import java.io.Serializable; 
 
 /**
  *
  * @author ANGEL ROCHA
  */
-public class Venta implements Serializable { // 2. IMPLEMENTAMOS LA INTERFAZ
-    private static final long serialVersionUID = 1L; // Identificador de versión
-
+public class Venta implements Serializable { 
     private int numero;
     private String fecha;
     private Cliente cliente;
@@ -20,14 +18,12 @@ public class Venta implements Serializable { // 2. IMPLEMENTAMOS LA INTERFAZ
     private int cantidad;
 
     public Venta(int n, String f, Cliente c) {
-        numero = n;
-        fecha = f;
-        cliente = c;
-        detalles = new DetalleVenta[10];
-        cantidad = 0;
+        numero=n;
+        fecha=f;
+        cliente=c;
+        detalles=new DetalleVenta[10];
+        cantidad=0;
     }
-
-    // Métodos Getters y Setters requeridos para la persistencia y reconstrucción de flujos
     public int getNumero() {
         return numero;
     }
@@ -76,20 +72,19 @@ public class Venta implements Serializable { // 2. IMPLEMENTAMOS LA INTERFAZ
     }
 
     public double calcularTotal() {
-        double total = 0;
-        for (int i = 0; i < cantidad; i++) {
-            total = total + detalles[i].calcularSubtotal();
+        double total=0;
+        for (int i=0;i<cantidad;i++) {
+            total=total+detalles[i].calcularSubtotal();
         }
         return total;
     }
-
-    public void mostrarDatos() {
-        System.out.println("Numero de venta: " + numero);
-        System.out.println("Fecha: " + fecha);
+    public void mostrar() {
+        System.out.println("venta: "+numero);
+        System.out.println("Fecha: "+fecha);
         cliente.mostrar();
-        for (int i = 0; i < cantidad; i++) {
+        for (int i=0;i<cantidad;i++) {
             detalles[i].mostrar();
         }
-        System.out.println("Total: " + calcularTotal());
+        System.out.println("Total: "+calcularTotal());
     }
 }

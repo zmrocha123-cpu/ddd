@@ -10,11 +10,8 @@ package com.mycompany.proyecto;
  */
 public class Proyecto {
     public static void main(String[] args) {
-        // =====================================================================
-        // === 1. SIMULACIÓN ORIGINAL EN MEMORIA (OBJETOS E INVENTARIOS) ===
-        // =====================================================================
         
-        //*crea objetos sucursal
+        //crea objetos sucursal
         Sucursal chiquiMarket = new Sucursal("Chiqui Market", "Monoblock,UMSA");
         Sucursal bioMarket = new Sucursal("BioMarket", "Carrera de Agronomia,UMSA");
         
@@ -48,11 +45,7 @@ public class Proyecto {
         cliente.mostrar();
         System.out.println();
         
-        // =====================================================================
-        // === 2. GESTIÓN DE VENTAS Y REBAJA DE STOCKS ===
-        // =====================================================================
-        
-        //* venta chiqui
+        // venta chiqui
         Venta ventaChiqui = new Venta(1, "24-05-2026", cliente);
         ProductoBase yogur = iChiqui.buscarProducto(101);
         ProductoBase pan = iChiqui.buscarProducto(103);
@@ -78,9 +71,9 @@ public class Proyecto {
         
         //despliegue de venta
         System.out.println("VENTAS");
-        ventaChiqui.mostrarDatos();
+        ventaChiqui.mostrar();
         System.out.println();
-        ventaBio.mostrarDatos();
+        ventaBio.mostrar();
         System.out.println();
         
         //* inventario despues de la venta
@@ -109,44 +102,26 @@ public class Proyecto {
         }
         System.out.println();
 
-        // =====================================================================
-        // === 3. PERSISTENCIA DE OBJETOS: ARCHIVOS SECUENCIALES BINARIOS ===
-        // =====================================================================
 
-        // A) ARCHIVO: PRODUCTOS HORNEADOS
-        System.out.println("\n=======================================================");
-        System.out.println("====== INICIANDO PERSISTENCIA: PRODUCTOS HORNEADOS ======");
-        System.out.println("=======================================================");
+        System.out.println("PERSISTENCIA: PRODUCTOS HORNEADOS");
         ArchProductoHorneado archHorneado = new ArchProductoHorneado("ProductosHorneados.dat");
         archHorneado.crear();       
         archHorneado.adicionar();   
         archHorneado.listar();      
-
-        // B) ARCHIVO: PRODUCTOS PROCESADOS
-        System.out.println("\n=======================================================");
-        System.out.println("====== INICIANDO PERSISTENCIA: PRODUCTOS PROCESADOS =====");
-        System.out.println("=======================================================");
+        System.out.println("PERSISTENCIA: PRODUCTOS PROCESADOS");
         ArchProductoProcesado archProcesado = new ArchProductoProcesado("ProductosProcesados.dat");
         archProcesado.crear();      
         archProcesado.adicionar();  
         archProcesado.listar();     
-
-        // C) ARCHIVO: SUCURSALES
-        System.out.println("\n=======================================================");
-        System.out.println("========= INICIANDO PERSISTENCIA: SUCURSALES =========");
-        System.out.println("=======================================================");
+        System.out.println("PERSISTENCIA: SUCURSALES");
         ArchSucursal archSucursal = new ArchSucursal("Sucursales.dat");
         archSucursal.crear();       
         archSucursal.adicionar();   
         archSucursal.listar();      
-
-        // D) ARCHIVO: VENTAS (¡Nueva Adición!)
-        System.out.println("\n=======================================================");
-        System.out.println("=========== INICIANDO PERSISTENCIA: VENTAS ===========");
-        System.out.println("=======================================================");
+        System.out.println("PERSISTENCIA: VENTAS");
         ArchVentas archVentas = new ArchVentas("Ventas.dat");
-        archVentas.crear();         // Inicializa el archivo vacío
-        archVentas.adicionar();     // Registra elementos desde consola
-        archVentas.listar();        // Lee y despliega las ventas almacenadas
+        archVentas.crear();         
+        archVentas.adicionar();    
+        archVentas.listar();    
     }
 }

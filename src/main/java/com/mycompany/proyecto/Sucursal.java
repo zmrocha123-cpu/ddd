@@ -18,7 +18,6 @@ public class Sucursal implements Serializable {
         inventario = new Inventario();
     }
 
-    // Getters y Setters requeridos para la manipulación en archivos
     public String getNombre() {
         return nombre;
     }
@@ -44,8 +43,8 @@ public class Sucursal implements Serializable {
     }
 
     public void mostrar() {
-        System.out.println("Sucursal: " + nombre);
-        System.out.println("Direccion: " + direccion);
+        System.out.println("Sucursal: "+nombre);
+        System.out.println("Direccion: "+direccion);
     }
 
     public void registrarVenta(Venta ventaChiqui) {
