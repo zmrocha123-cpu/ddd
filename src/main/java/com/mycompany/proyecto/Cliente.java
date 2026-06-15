@@ -4,21 +4,22 @@
  */
 package com.mycompany.proyecto;
 
+import java.io.Serializable; 
 /**
  *
  * @author ANGEL ROCHA
  */
-public class Cliente {
+public class Cliente implements Serializable { 
+
     private String nombre;
     private String telefono;
-    private int ventas;
 
-    public Cliente(String n,String t) {
-        nombre=n;
-        telefono=t;
-        ventas=0;
+    public Cliente(String n, String t) {
+        nombre = n;
+        telefono = t;
     }
 
+    // Getters y Setters requeridos para la reconstrucción del flujo de objetos
     public String getNombre() {
         return nombre;
     }
@@ -34,14 +35,9 @@ public class Cliente {
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
-    public void incrementarV() {
-        ventas=ventas+1;
-    }
 
     public void mostrar() {
-        System.out.println("Cliente: "+nombre);
-        System.out.println("Telefono: "+telefono);
+        System.out.println("Cliente: " + nombre);
+        System.out.println("Telefono: " + telefono);
     }
 }
-
-
